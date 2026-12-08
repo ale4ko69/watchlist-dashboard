@@ -23,7 +23,7 @@ Work in this order. Update the [Codex Evidence Pack](docs/codex-evidence-pack.md
 | Ship | Open the public demo from a signed-out browser and record the result. |
 | Automate | Run build and tests from a pull request and verify the workflow reports failures. |
 
-Application implementation begins at Build. Add actual setup, build, and test commands here once they exist.
+Application implementation begins at Build. Use Node.js 24 and npm 11. Run `npm ci` to install dependencies, `npm run dev` to start both workspaces, `npm run build` for the production UI, and `npm test` for the API and UI suites. See [README](README.md) for browser setup and production startup.
 
 ## GitHub delivery
 

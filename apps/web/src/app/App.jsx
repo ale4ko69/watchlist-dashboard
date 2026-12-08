@@ -1,0 +1,24 @@
+import { NavLink, Route, Routes } from 'react-router';
+
+export function App() {
+  return (
+    <div className="shell">
+      <header>
+        <h1>Watchlist Dashboard</h1>
+        <nav aria-label="Main navigation">
+          <NavLink to="/" end>Overview</NavLink>
+          <NavLink to="/members">Members</NavLink>
+          <NavLink to="/about">About</NavLink>
+        </nav>
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<h2>Overview</h2>} />
+          <Route path="/members" element={<h2>Members</h2>} />
+          <Route path="/about" element={<h2>About</h2>} />
+          <Route path="*" element={<h2>Page not found</h2>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

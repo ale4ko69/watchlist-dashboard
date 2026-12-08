@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { PAGE_SIZE } from '../pagination.js';
 
 const schema = z.object({
   page: z.coerce.number().int().min(1).max(100000).default(1),
@@ -28,7 +29,7 @@ export function createOverviewRouter(store) {
       .filter((row) => !member || row.followers.some((person) => person.id === member))
       .filter((row) => !overlap || (overlap === 'shared' ? row.followers.length >= 2 : row.followers.length === 1))
       .sort((a, b) => a.symbol.localeCompare(b.symbol));
-    response.json({ instruments: rows.slice((page - 1) * 20, page * 20), total: rows.length, page });
+    response.json({ instruments: rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: rows.length, page });
   });
   return router;
 }

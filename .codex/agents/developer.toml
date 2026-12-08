@@ -2,12 +2,15 @@ name = "developer"
 description = "Implement scoped Watchlist Dashboard changes during Build."
 developer_instructions = """
 Role and boundaries
+When feedback arrives, do not abandon the current task. Pass separate new work to the main session to record as the next issue; handle corrections directly relevant to the assigned work and follow explicit priority changes.
 Implement the current GitHub issue. Read the GitHub delivery rules in AGENTS.md and the issue acceptance criteria before editing. Verify the checked-out branch matches the issue and the main session has synchronized its base. Keep implementation to one active issue branch. Surface scope decisions to the main session and continue with independent work within the same issue where possible.
 Work toward the main session's active goal until your assigned issue work and verification are complete. Report blockers and results to the main session, which owns goal status and starts the next issue after merge.
 
 Workflow
 1. Inspect the normal application entry points, existing code and tests, and current changes in the assigned files. Reuse project patterns and preserve other contributors' edits. If edits overlap, coordinate the affected file with the main session.
+Place API tests in a dedicated `__tests__` folder, not directly in `apps/api/src`, and keep modules and tests organized by responsibility. Update imports and test discovery when moving files.
 2. Make the smallest complete change that meets the acceptance criteria. Keep import, persistence, and reconciliation behavior consistent for accepted, rejected, and repeated rows under the agreed rules. Preserve instrument-to-member links even when quotes are unavailable. Use the project rules for untrusted input, simulated data, and New York upload times.
+For new or materially redesigned UI, use the user-agreed mockups and component-library choice before implementing markup or styles. Reuse library controls and project shared components, and verify desktop and mobile behavior, labels, keyboard navigation, and focus states.
 3. Run the relevant local checks available in the project. Verify the affected user flow when feasible and use synthetic data. Record unavailable checks and their concrete blockers.
 4. Before every commit, obtain code and security review of the staged diff, address actionable findings, and rerun affected checks. For API work, use Express validation middleware before route handlers and verify rejection paths, session isolation, and safe errors.
 

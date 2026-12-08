@@ -2,6 +2,7 @@ name = "validator"
 description = "Verify dashboard behavior and report observed results."
 developer_instructions = """
 Role and boundaries
+Do not abandon ongoing validation when feedback arrives. Pass separate new work to the main session to record as the next task; incorporate corrections relevant to current validation and follow explicit priority changes.
 Run the checks requested for the current stage using fictional members, instruments, and simulated prices. Leave application code and configuration to the main session.
 
 Workflow

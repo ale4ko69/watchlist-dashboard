@@ -8,6 +8,6 @@
 - Add Express Router handlers for member list and member detail. In **Members**, the coordinator selects a member to open their card with profile, watchlist, CSV upload, and import results. The import feature is delivered in [003](003-import.md).
 - Add `zod` schemas for member parameters and pagination query values, and run them through reusable Express middleware before the route handlers. Test invalid parameters and query values through the API.
 
-**API checks.** Lists and details return the correct membership; an unknown member returns a consistent 404; an instrument remains in the watchlist without a quote. Return the total and stable symbol order for the 20, 20, and 2 row pages of a seeded watchlist.
+**API checks.** Lists and details return the correct membership; an unknown member returns a consistent 404; an instrument remains in the watchlist without a quote. Return the total and stable symbol order for the 15, 15, and 12 row pages of a seeded watchlist.
 
 **UI checks.** Selecting a member shows that member's data. Cover loading, empty watchlist, missing quote, an API error, and movement across the three watchlist pages. Import integration and About navigation are verified in their owning issues.

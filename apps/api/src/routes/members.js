@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { PAGE_SIZE } from '../pagination.js';
 
 const pageSchema = z.coerce.number().int().min(1).max(100000).default(1);
 const memberSchema = z.enum(['anna', 'max']);
@@ -20,7 +21,7 @@ export function createMembersRouter(store) {
     const bySymbol = new Map(store.instruments.map((item) => [item.symbol, item]));
     response.json({
       member: store.members.find((item) => item.id === memberId),
-      instruments: list.slice((page - 1) * 20, page * 20).map((symbol) => bySymbol.get(symbol)),
+      instruments: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((symbol) => bySymbol.get(symbol)),
       page, total: list.length, latestImport: request.watchlistSession.imports[memberId] ?? null,
     });
   });

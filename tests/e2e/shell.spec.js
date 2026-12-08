@@ -32,3 +32,13 @@ test('downloaded demo CSV can be uploaded for Max', async ({ page }) => {
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByRole('row', { name: /LUMA/ })).toContainText('Anna, Max');
 });
+
+test('About guides visitors to Members and Overview', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.getByRole('heading', { name: 'About this dashboard' })).toBeVisible();
+  await page.locator('article').getByRole('link', { name: 'Members' }).click();
+  await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
+  await page.getByRole('link', { name: 'About' }).click();
+  await page.locator('article').getByRole('link', { name: 'Overview' }).click();
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+});

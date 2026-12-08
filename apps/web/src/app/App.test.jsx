@@ -17,5 +17,5 @@ test('renders the overview and navigates to Members and About', async () => {
   expect(screen.getByRole('heading', { name: 'Members' })).toBeTruthy();
   expect(screen.getByRole('link', { name: 'Members' }).getAttribute('aria-current')).toBe('page');
   await user.click(screen.getByRole('link', { name: 'About' }));
-  expect(screen.getByRole('heading', { name: 'About' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'About this dashboard' })).toBeTruthy();
 });

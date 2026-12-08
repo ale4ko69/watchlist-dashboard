@@ -24,4 +24,6 @@ npm run test:e2e
 
 `npm test` runs UI component tests and API integration tests. Playwright starts the production server on port 3100 and checks the built web app and API from the same origin. To serve the production build yourself, run `npm start` after `npm run build`.
 
+Set `TRUST_PROXY=1` only when the server is behind one trusted reverse proxy that replaces forwarded headers. This allows secure session cookies when HTTPS terminates at that proxy.
+
 [Architecture](docs/architecture.md) · [Implementation issues](docs/issues/README.md) · [Codex Evidence Pack](docs/codex-evidence-pack.md)

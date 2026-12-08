@@ -2,6 +2,7 @@ import { NavLink, Route, Routes } from 'react-router';
 import { useState } from 'react';
 import { Members } from '../features/members/Members.jsx';
 import { Overview } from '../features/overview/Overview.jsx';
+import { About } from '../features/about/About.jsx';
 
 export function App() {
   const [overviewFilters, setOverviewFilters] = useState({ market: '', member: '', overlap: '', page: 1 });
@@ -20,7 +21,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Overview filters={overviewFilters} setFilters={setOverviewFilters} />} />
           <Route path="/members" element={<Members />} />
-          <Route path="/about" element={<h2>About</h2>} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<h2>Page not found</h2>} />
         </Routes>
       </main>

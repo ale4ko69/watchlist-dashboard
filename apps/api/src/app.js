@@ -4,6 +4,7 @@ import { healthRouter } from './routes/health.js';
 import { createSessionStore } from './repositories/session-store.js';
 import { sessionMiddleware } from './middleware/session.js';
 import { createMembersRouter } from './routes/members.js';
+import { createImportsRouter } from './routes/imports.js';
 
 export function createApp({ logger, webRoot, store = createSessionStore(), trustProxy = false } = {}) {
   const app = express();
@@ -13,6 +14,7 @@ export function createApp({ logger, webRoot, store = createSessionStore(), trust
   app.use(healthRouter);
   app.use('/api/members', sessionMiddleware(store));
   app.use(createMembersRouter(store));
+  app.use(createImportsRouter(store, logger));
   app.use('/api', (_request, response) => {
     response.status(404).json({ error: { code: 'NOT_FOUND' } });
   });

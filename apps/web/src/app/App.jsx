@@ -10,6 +10,7 @@ export function App() {
           <NavLink to="/" end>Overview</NavLink>
           <NavLink to="/members">Members</NavLink>
           <NavLink to="/about">About</NavLink>
+          <a href={'data:text/csv;charset=utf-8,' + encodeURIComponent(['symbol', 'LUMA', ...Array.from({ length: 28 }, (_, index) => index === 0 ? 'NOVA' : `DEMO${String(index).padStart(2, '0')}`), ...Array.from({ length: 13 }, (_, index) => `DEMO${String(index + 41).padStart(2, '0')}`)].join('\n'))} download="max-demo.csv">Download demo CSV</a>
         </nav>
       </header>
       <main>

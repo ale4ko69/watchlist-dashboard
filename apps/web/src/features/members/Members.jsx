@@ -5,6 +5,7 @@ import { FilterSelect } from '../../shared/components/FilterSelect.jsx';
 import { CsvIcon } from '../../shared/components/CsvIcon.jsx';
 import { TablePagination } from '../../shared/components/TablePagination.jsx';
 import { LoadingTable } from '../../shared/components/LoadingTable.jsx';
+import { InstrumentDetails, InstrumentDetailsButton, useInstrumentDetails } from '../../shared/components/InstrumentDetails.jsx';
 
 export function Members() {
   const fileInputRef = useRef(null);
@@ -18,6 +19,7 @@ export function Members() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
+  const { regionRef, openDetails, dialogProps } = useInstrumentDetails();
   const current = outcome?.selected === selected && outcome.page === page && outcome.revision === revision ? outcome : null;
   const detail = current?.detail;
   const loading = Boolean(selected && !current);
@@ -108,17 +110,20 @@ export function Members() {
       </form>}
       </div>
       {selected && (
-        <section className="panel table-panel" aria-label={memberName ? memberName + ' watchlist' : 'Member watchlist'}>
+        <section ref={regionRef} className="panel table-panel" tabIndex={-1} aria-label={memberName ? memberName + ' watchlist' : 'Member watchlist'}>
           <h3>{memberName ? memberName + '’s watchlist' : 'Member watchlist'}</h3>
           <p className="demo-price-label">Demo prices</p>
           {detail?.latestImport && <p>Latest import: {detail.latestImport.status} · {new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(detail.latestImport.timestamp))} New York time</p>}
           {detail?.latestImport?.status === 'rejected' && !result && <ul>{detail.latestImport.errors.map((item, index) => <li key={index}>{item.line ? `Line ${item.line}: ` : ''}{item.reason}</li>)}</ul>}
-          {loading && <LoadingTable columns={['Instrument', 'Market', 'Price (USD)', 'Target (USD)']} label="Watchlist loading" />}
+          {loading && <LoadingTable columns={['Instrument', 'Market', 'Price (USD)', 'Target (USD)', 'Action']} label="Watchlist loading" />}
           {current?.error && <div className="table-error"><p role="alert">Unable to load watchlist.</p><Button variant="secondary" onPress={() => setRevision((value) => value + 1)}>Retry</Button></div>}
           {detail && (detail.total === 0 ? <p>No instruments yet.</p> : (
             <Table><Table.ScrollContainer aria-label="Watchlist table scroll area" role="region" tabIndex={0}><Table.Content aria-label={detail.member.name + ' instruments'}>
-              <Table.Header><Table.Column isRowHeader>Instrument</Table.Column><Table.Column>Market</Table.Column><Table.Column>Price (USD)</Table.Column><Table.Column>Target (USD)</Table.Column></Table.Header>
-              <Table.Body>{detail.instruments.map((item) => <Table.Row key={item.symbol} id={item.symbol}><Table.Cell><strong>{item.symbol}</strong><small>{item.name}</small></Table.Cell><Table.Cell>{item.market}</Table.Cell><Table.Cell>{item.simulated_price_usd == null ? 'Unavailable' : `$${item.simulated_price_usd}`}</Table.Cell><Table.Cell>{item.simulated_target_usd == null ? 'Unavailable' : `$${item.simulated_target_usd}`}</Table.Cell></Table.Row>)}</Table.Body>
+              <Table.Header><Table.Column isRowHeader>Instrument</Table.Column><Table.Column>Market</Table.Column><Table.Column>Price (USD)</Table.Column><Table.Column>Target (USD)</Table.Column><Table.Column>Action</Table.Column></Table.Header>
+              <Table.Body>{detail.instruments.map((item) => <Table.Row key={item.symbol} id={item.symbol}>
+                <Table.Cell><strong>{item.symbol}</strong><small>{item.name}</small></Table.Cell><Table.Cell>{item.market}</Table.Cell><Table.Cell>{item.simulated_price_usd == null ? 'Unavailable' : `$${item.simulated_price_usd}`}</Table.Cell><Table.Cell>{item.simulated_target_usd == null ? 'Unavailable' : `$${item.simulated_target_usd}`}</Table.Cell>
+                <Table.Cell><InstrumentDetailsButton instrument={item} members={detail.member.name} openDetails={openDetails} /></Table.Cell>
+              </Table.Row>)}</Table.Body>
             </Table.Content></Table.ScrollContainer></Table>
           ))}
           {pagination && <TablePagination page={pagination.page} total={pagination.total} onChange={(nextPage) => {
@@ -128,6 +133,7 @@ export function Members() {
           }} />}
         </section>
       )}
+      <InstrumentDetails {...dialogProps} />
     </section>
   );
 }

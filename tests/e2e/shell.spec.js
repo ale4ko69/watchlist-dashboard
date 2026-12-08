@@ -70,3 +70,25 @@ test('About guides visitors to Members and Dashboard', async ({ page }) => {
   await page.locator('article').getByRole('link', { name: 'Dashboard' }).click();
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
 });
+
+test('instrument details follow the selected row on dashboard and members', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const first = page.getByRole('button', { name: 'View details for DEMO01' });
+  await first.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.locator('[data-slot="modal-dialog"]');
+  await expect(dialog).toContainText('Aster Analytics');
+  await expect(dialog).toContainText('Description');
+  await page.keyboard.press('Escape');
+  await expect(first).toBeFocused();
+  await page.getByRole('button', { name: 'View details for DEMO02' }).click();
+  await expect(dialog).toContainText('Beacon Analytics');
+  await expect(dialog).not.toContainText('Aster Analytics');
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await navigate(page, 'Members');
+  await choose(page, 'Select member', 'Anna');
+  await page.getByRole('button', { name: 'View details for DEMO01' }).click();
+  await expect(dialog).toContainText('Aster Analytics');
+  await expect(dialog).toContainText('Anna');
+});

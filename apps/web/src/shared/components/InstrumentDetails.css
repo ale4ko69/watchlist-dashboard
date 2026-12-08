@@ -1,0 +1,130 @@
+.instrument-details-action {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.instrument-details-container {
+  padding-block: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-bottom));
+  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+}
+
+.instrument-details-dialog {
+  max-width: 640px;
+  overflow-wrap: anywhere;
+}
+
+.instrument-details-header {
+  align-items: flex-start;
+  margin-inline-end: 36px;
+  gap: 8px;
+  max-block-size: 32dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.instrument-details-header .modal__heading {
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.instrument-details-header .modal__heading span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.instrument-details-header + .instrument-details-body {
+  margin-block-start: 16px;
+}
+
+.instrument-details-body {
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.instrument-details-header:focus-visible,
+.instrument-details-body:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.instrument-details-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.instrument-details-fields div {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f0f1f7;
+}
+
+.instrument-details-fields div:last-child {
+  grid-column: 1 / -1;
+}
+
+.instrument-details-fields dt {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.instrument-details-fields dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.instrument-details-body h3 {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.instrument-details-footer {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+}
+
+.instrument-details-footer button {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+
+@media (max-width: 767px) {
+  .instrument-details-container {
+    padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+
+  .instrument-details-dialog {
+    padding: 16px;
+  }
+
+  .instrument-details-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .instrument-details-footer button {
+    width: 100%;
+  }
+}
+
+@media (max-height: 480px) {
+  .instrument-details-header {
+    max-block-size: 24dvh;
+  }
+
+  .instrument-details-header + .instrument-details-body,
+  .instrument-details-body + .instrument-details-footer {
+    margin-block-start: 8px;
+  }
+
+  .instrument-details-footer {
+    padding-block-start: 8px;
+  }
+}

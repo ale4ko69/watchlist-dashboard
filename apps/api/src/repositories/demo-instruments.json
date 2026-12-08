@@ -4,384 +4,439 @@
     "name": "Luma Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "15.75",
-    "simulated_target_usd": "16.85"
+    "simulated_target_usd": "16.85",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "NOVA",
     "name": "Nova Networks",
     "market": "DEMO-A",
     "simulated_price_usd": "33.14",
-    "simulated_target_usd": "36.29"
+    "simulated_target_usd": "36.29",
+    "description": "Builds networking equipment and software for reliable data connections across distributed teams."
   },
   {
     "symbol": "DEMO01",
     "name": "Aster Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "50.53",
-    "simulated_target_usd": "56.59"
+    "simulated_target_usd": "56.59",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO02",
     "name": "Beacon Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "67.92",
-    "simulated_target_usd": "77.77"
+    "simulated_target_usd": "77.77",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO03",
     "name": "Cedar Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "85.31",
-    "simulated_target_usd": "99.81"
+    "simulated_target_usd": "99.81",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO04",
     "name": "Delta Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "102.70",
-    "simulated_target_usd": "122.73"
+    "simulated_target_usd": "122.73",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO05",
     "name": "Ember Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "120.09",
-    "simulated_target_usd": "146.51"
+    "simulated_target_usd": "146.51",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO06",
     "name": "Fjord Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "137.48",
-    "simulated_target_usd": "147.10"
+    "simulated_target_usd": "147.10",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO07",
     "name": "Grove Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "154.87",
-    "simulated_target_usd": "169.58"
+    "simulated_target_usd": "169.58",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO08",
     "name": "Harbor Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "172.26",
-    "simulated_target_usd": "192.93"
+    "simulated_target_usd": "192.93",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO09",
     "name": "Indigo Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "189.65",
-    "simulated_target_usd": "217.15"
+    "simulated_target_usd": "217.15",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO10",
     "name": "Juniper Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "33.04",
-    "simulated_target_usd": "38.66"
+    "simulated_target_usd": "38.66",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO11",
     "name": "Kestrel Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "50.43",
-    "simulated_target_usd": "60.26"
+    "simulated_target_usd": "60.26",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO12",
     "name": "Linden Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "67.82",
-    "simulated_target_usd": "82.74"
+    "simulated_target_usd": "82.74",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO13",
     "name": "Morrow Analytics",
     "market": "DEMO-B",
     "simulated_price_usd": "85.21",
-    "simulated_target_usd": "91.17"
+    "simulated_target_usd": "91.17",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO14",
     "name": "Nimbus Analytics",
     "market": "DEMO-A",
     "simulated_price_usd": "102.60",
-    "simulated_target_usd": "112.35"
+    "simulated_target_usd": "112.35",
+    "description": "Provides cloud software that helps businesses organize operational data and measure performance."
   },
   {
     "symbol": "DEMO15",
     "name": "Aster Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "119.99",
-    "simulated_target_usd": "134.39"
+    "simulated_target_usd": "134.39",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO16",
     "name": "Beacon Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "137.38",
-    "simulated_target_usd": "157.30"
+    "simulated_target_usd": "157.30",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO17",
     "name": "Cedar Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "154.77",
-    "simulated_target_usd": "181.08"
+    "simulated_target_usd": "181.08",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO18",
     "name": "Delta Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "172.16",
-    "simulated_target_usd": "205.73"
+    "simulated_target_usd": "205.73",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO19",
     "name": "Ember Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "189.55",
-    "simulated_target_usd": "231.25"
+    "simulated_target_usd": "231.25",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO20",
     "name": "Fjord Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "32.94",
-    "simulated_target_usd": "35.25"
+    "simulated_target_usd": "35.25",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO21",
     "name": "Grove Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "50.33",
-    "simulated_target_usd": "55.11"
+    "simulated_target_usd": "55.11",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO22",
     "name": "Harbor Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "67.72",
-    "simulated_target_usd": "75.85"
+    "simulated_target_usd": "75.85",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO23",
     "name": "Indigo Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "85.11",
-    "simulated_target_usd": "97.45"
+    "simulated_target_usd": "97.45",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO24",
     "name": "Juniper Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "102.50",
-    "simulated_target_usd": "119.93"
+    "simulated_target_usd": "119.93",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO25",
     "name": "Kestrel Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "119.89",
-    "simulated_target_usd": "143.27"
+    "simulated_target_usd": "143.27",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO26",
     "name": "Linden Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "137.28",
-    "simulated_target_usd": "167.48"
+    "simulated_target_usd": "167.48",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO27",
     "name": "Morrow Energy",
     "market": "DEMO-B",
     "simulated_price_usd": "154.67",
-    "simulated_target_usd": "165.50"
+    "simulated_target_usd": "165.50",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO28",
     "name": "Nimbus Energy",
     "market": "DEMO-A",
     "simulated_price_usd": "172.06",
-    "simulated_target_usd": "188.41"
+    "simulated_target_usd": "188.41",
+    "description": "Develops energy infrastructure and software for utilities managing generation and grid demand."
   },
   {
     "symbol": "DEMO29",
     "name": "Aster Health",
     "market": "DEMO-B",
     "simulated_price_usd": "189.45",
-    "simulated_target_usd": "212.18"
+    "simulated_target_usd": "212.18",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO30",
     "name": "Beacon Health",
     "market": "DEMO-A",
     "simulated_price_usd": "32.84",
-    "simulated_target_usd": "37.60"
+    "simulated_target_usd": "37.60",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO31",
     "name": "Cedar Health",
     "market": "DEMO-B",
     "simulated_price_usd": "50.23",
-    "simulated_target_usd": "58.77"
+    "simulated_target_usd": "58.77",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO32",
     "name": "Delta Health",
     "market": "DEMO-A",
     "simulated_price_usd": "67.62",
-    "simulated_target_usd": "80.81"
+    "simulated_target_usd": "80.81",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO33",
     "name": "Ember Health",
     "market": "DEMO-B",
     "simulated_price_usd": "85.01",
-    "simulated_target_usd": "103.71"
+    "simulated_target_usd": "103.71",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO34",
     "name": "Fjord Health",
     "market": "DEMO-A",
     "simulated_price_usd": "102.40",
-    "simulated_target_usd": "109.57"
+    "simulated_target_usd": "109.57",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO35",
     "name": "Grove Health",
     "market": "DEMO-B",
     "simulated_price_usd": "119.79",
-    "simulated_target_usd": "131.17"
+    "simulated_target_usd": "131.17",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO36",
     "name": "Harbor Health",
     "market": "DEMO-A",
     "simulated_price_usd": "137.18",
-    "simulated_target_usd": "153.64"
+    "simulated_target_usd": "153.64",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO37",
     "name": "Indigo Health",
     "market": "DEMO-B",
     "simulated_price_usd": "154.57",
-    "simulated_target_usd": "176.98"
+    "simulated_target_usd": "176.98",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO38",
     "name": "Juniper Health",
     "market": "DEMO-A",
     "simulated_price_usd": "171.96",
-    "simulated_target_usd": "201.19"
+    "simulated_target_usd": "201.19",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO39",
     "name": "Kestrel Health",
     "market": "DEMO-B",
     "simulated_price_usd": "189.35",
-    "simulated_target_usd": "226.27"
+    "simulated_target_usd": "226.27",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "ORBI",
     "name": "Orbi Health",
     "market": "DEMO-A",
     "simulated_price_usd": "32.74",
-    "simulated_target_usd": "39.94"
+    "simulated_target_usd": "39.94",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO41",
     "name": "Morrow Health",
     "market": "DEMO-B",
     "simulated_price_usd": "172.06",
-    "simulated_target_usd": "188.41"
+    "simulated_target_usd": "188.41",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO42",
     "name": "Nimbus Health",
     "market": "DEMO-A",
     "simulated_price_usd": "189.45",
-    "simulated_target_usd": "212.18"
+    "simulated_target_usd": "212.18",
+    "description": "Builds digital tools that help healthcare teams coordinate care and analyze clinical workflows."
   },
   {
     "symbol": "DEMO43",
     "name": "Aster Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "32.84",
-    "simulated_target_usd": "37.60"
+    "simulated_target_usd": "37.60",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO44",
     "name": "Beacon Logistics",
     "market": "DEMO-A",
     "simulated_price_usd": "50.23",
-    "simulated_target_usd": "58.77"
+    "simulated_target_usd": "58.77",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO45",
     "name": "Cedar Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "67.62",
-    "simulated_target_usd": "80.81"
+    "simulated_target_usd": "80.81",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO46",
     "name": "Delta Logistics",
     "market": "DEMO-A",
     "simulated_price_usd": "85.01",
-    "simulated_target_usd": "103.71"
+    "simulated_target_usd": "103.71",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO47",
     "name": "Ember Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "102.40",
-    "simulated_target_usd": "109.57"
+    "simulated_target_usd": "109.57",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO48",
     "name": "Fjord Logistics",
     "market": "DEMO-A",
     "simulated_price_usd": "119.79",
-    "simulated_target_usd": "131.17"
+    "simulated_target_usd": "131.17",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO49",
     "name": "Grove Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "137.18",
-    "simulated_target_usd": "153.64"
+    "simulated_target_usd": "153.64",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO50",
     "name": "Harbor Logistics",
     "market": "DEMO-A",
     "simulated_price_usd": "154.57",
-    "simulated_target_usd": "176.98"
+    "simulated_target_usd": "176.98",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO51",
     "name": "Indigo Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "171.96",
-    "simulated_target_usd": "201.19"
+    "simulated_target_usd": "201.19",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO52",
     "name": "Juniper Logistics",
     "market": "DEMO-A",
     "simulated_price_usd": "189.35",
-    "simulated_target_usd": "226.27"
+    "simulated_target_usd": "226.27",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   },
   {
     "symbol": "DEMO53",
     "name": "Kestrel Logistics",
     "market": "DEMO-B",
     "simulated_price_usd": "32.74",
-    "simulated_target_usd": "39.94"
+    "simulated_target_usd": "39.94",
+    "description": "Offers planning technology for shipping, warehouse operations, and supply chain visibility."
   }
 ]

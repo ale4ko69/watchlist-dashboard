@@ -11,6 +11,8 @@ test('filters before pagination and counts overlap across all members', async ()
   assert.equal(pages[0].body.total, 55);
   assert.deepEqual(pages.map((page) => page.body.instruments.length), [15, 15, 15, 10]);
   assert.equal(new Set(pages.flatMap((page) => page.body.instruments.map((item) => item.symbol))).size, 55);
+  const luma = pages.flatMap((page) => page.body.instruments).find((instrument) => instrument.symbol === 'LUMA');
+  assert.equal(luma.description, 'Provides cloud software that helps businesses organize operational data and measure performance.');
   assert.equal((await agent.get('/api/overview?member=max&overlap=shared')).body.total, 29);
   assert.equal((await agent.get('/api/overview?market=bad')).status, 400);
   await agent.post('/api/members/max/imports').attach('file', Buffer.from('symbol\nLUMA\n'), 'list.csv');

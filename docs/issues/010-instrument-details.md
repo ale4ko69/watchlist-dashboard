@@ -1,8 +1,8 @@
 # Instrument details dialog
 
-**Status:** Planned after the current dashboard redesign. The user accepted the design on 2026-12-08; see [design notes](../design-notes.md).
+**Status:** Implemented and locally verified; delivery in progress. The user accepted the design on 2026-12-08; see [design notes](../design-notes.md).
 
-Draft for discussion: [desktop and mobile details concept](../design/instrument-details-concept.png). Its ellipsis action and 20-row pagination are illustrative only; use an identifiable details action and 15 rows per page.
+Approved reference: [desktop and mobile details concept](../design/instrument-details-concept.png). Its ellipsis action and 20-row pagination are illustrative only; use an identifiable details action and 15 rows per page.
 
 ## Outcome
 
@@ -22,3 +22,7 @@ Add a “View details” action at the end of each instrument row on Dashboard a
 - Keyboard users can open and close the dialog, focus stays in it while open, and returns to the initiating action when closed.
 - Check desktop and mobile rendering against the approved mockup, including scrolling and the close action.
 - Add UI tests for the interactions and API tests if the data contract changes. Run the relevant checks, review code and security before committing, and follow the single-issue GitHub workflow.
+
+## Local verification
+
+`npm test` passed 15 UI and 11 API tests. Browser QA checked both tables, changing rows, keyboard navigation and focus return, and long content at mobile widths, short landscape and enlarged text. An initial focus-return and short-screen layout defect were fixed and independently retested. The CSV format remains unchanged; absent descriptions show “No description available”.

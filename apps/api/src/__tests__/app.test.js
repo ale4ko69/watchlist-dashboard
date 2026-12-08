@@ -43,6 +43,8 @@ test('member pages preserve identity and validate pagination', async () => {
   const first = await agent.get('/api/members/anna');
   assert.equal(first.body.total, 42);
   assert.equal(first.body.instruments.length, 15);
+  assert.equal(first.body.instruments.find((instrument) => instrument.symbol === 'DEMO01').description,
+    'Provides cloud software that helps businesses organize operational data and measure performance.');
   const last = await agent.get('/api/members/anna?page=3');
   assert.equal(last.body.instruments.length, 12);
   assert.equal((await agent.get('/api/members/anna?page=0')).status, 400);

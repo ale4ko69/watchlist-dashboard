@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 const members = [{ id: 'anna', name: 'Anna' }, { id: 'max', name: 'Max' }];
-const symbols = ['LUMA', 'NOVA', ...Array.from({ length: 53 }, (_, index) => `DEMO${String(index + 1).padStart(2, '0')}`)];
+const symbols = ['LUMA', 'NOVA', ...Array.from({ length: 53 }, (_, index) => index === 39 ? 'ORBI' : `DEMO${String(index + 1).padStart(2, '0')}`)];
 const instruments = symbols.map((symbol, index) => ({ symbol, market: index % 2 ? 'DEMO-A' : 'DEMO-B' }));
 
 export function createSessionStore({ maxSessions = 500, idleMs = 3600000, now = Date.now } = {}) {

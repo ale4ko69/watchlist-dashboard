@@ -6,7 +6,8 @@ import { App } from './App.jsx';
 afterEach(cleanup);
 
 test('renders the overview and navigates to Members and About', async () => {
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ members: [] }) });
+  global.fetch = jest.fn(async (url) => ({ ok: true, json: async () => url.startsWith('/api/overview')
+    ? { instruments: [], total: 0, page: 1 } : { members: [] } }));
   const user = userEvent.setup();
   render(<MemoryRouter><App /></MemoryRouter>);
 

@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router';
+import { Members } from '../features/members/Members.jsx';
 
 export function App() {
   return (
@@ -14,7 +15,7 @@ export function App() {
       <main>
         <Routes>
           <Route path="/" element={<h2>Overview</h2>} />
-          <Route path="/members" element={<h2>Members</h2>} />
+          <Route path="/members" element={<Members />} />
           <Route path="/about" element={<h2>About</h2>} />
           <Route path="*" element={<h2>Page not found</h2>} />
         </Routes>

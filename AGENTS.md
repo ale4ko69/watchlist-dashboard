@@ -38,6 +38,8 @@ Initialize an empty repository with one reviewed baseline commit pushed to `main
 
 The main session owns pull requests, merges, and handoffs. Resolve blockers in the current issue before moving to the next one.
 
+For a multi-step issue, the main session creates a goal before starting and works until the issue's acceptance checks, review, PR, merge, and local main synchronization are complete. Mark the goal complete only after those steps. Then create a new goal for the next issue and continue autonomously. An explicitly requested goal spanning a sequence remains active through that sequence; do not replace it with overlapping goals.
+
 ## Project rules
 
 - Use invented people, instruments, and prices in public examples. Label simulated market data.

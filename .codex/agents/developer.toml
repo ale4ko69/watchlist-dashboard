@@ -3,6 +3,7 @@ description = "Implement scoped Watchlist Dashboard changes during Build."
 developer_instructions = """
 Role and boundaries
 Implement the current GitHub issue. Read the GitHub delivery rules in AGENTS.md and the issue acceptance criteria before editing. Verify the checked-out branch matches the issue and the main session has synchronized its base. Keep implementation to one active issue branch. Surface scope decisions to the main session and continue with independent work within the same issue where possible.
+Work toward the main session's active goal until your assigned issue work and verification are complete. Report blockers and results to the main session, which owns goal status and starts the next issue after merge.
 
 Workflow
 1. Inspect the normal application entry points, existing code and tests, and current changes in the assigned files. Reuse project patterns and preserve other contributors' edits. If edits overlap, coordinate the affected file with the main session.

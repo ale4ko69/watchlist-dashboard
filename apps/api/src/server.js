@@ -8,7 +8,8 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 
 const webRoot = fileURLToPath(new URL('../../web/dist/', import.meta.url));
-const server = createApp({ webRoot }).listen(port, () => {
+const trustProxy = process.env.TRUST_PROXY === '1' ? 1 : false;
+const server = createApp({ webRoot, trustProxy }).listen(port, () => {
   apiLogger.info('API listening', { port });
 });
 

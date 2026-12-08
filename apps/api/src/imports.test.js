@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import request from 'supertest';
+import { createApp } from './app.js';
+
+test('replacement is atomic and invalid rows report their locations', async () => {
+  const logs = [];
+  const app = createApp({ logger: { info: (...args) => logs.push(args) } });
+  const agent = request.agent(app);
+  const upload = (text) => agent.post('/api/members/max/imports').attach('file', Buffer.from(text), 'watch.csv');
+  assert.equal((await upload('symbol\nLUMA\nDEMO01\n')).status, 200);
+  const rejected = await upload('symbol\nLUMA\nunknown\nluma\n');
+  assert.equal(rejected.status, 400);
+  assert.deepEqual(rejected.body.errors.map((error) => error.line), [3, 4]);
+  const member = await agent.get('/api/members/max');
+  assert.equal(member.body.total, 2);
+  assert.deepEqual(member.body.instruments.map((item) => item.symbol), ['DEMO01', 'LUMA']);
+  assert.equal((await upload('symbol\n')).status, 400);
+  assert.equal((await upload('wrong\nLUMA\n')).status, 400);
+  assert.equal((await upload('symbol\n"unclosed')).status, 400);
+  assert.equal((await upload('symbol\n' + 'X'.repeat(1024 * 1024))).status, 400);
+  const multiline = await upload('symbol\n"BAD\nVALUE"\n');
+  assert.equal(multiline.body.errors[0].line, 2);
+  const crMultiline = await upload('symbol\r"BAD\rVALUE"\r');
+  assert.equal(crMultiline.body.errors[0].line, 2);
+  const crlfMultiline = await upload('symbol\r\n"BAD\r\nVALUE"\r\n');
+  assert.equal(crlfMultiline.body.errors[0].line, 2);
+  assert.equal((await upload('symbol\n\nBAD\n')).body.errors[0].line, 3);
+  assert.equal((await upload('symbol\r\n\r\nBAD\r\n')).body.errors[0].line, 3);
+  assert.equal((await agent.post('/api/members/unknown/imports').attach('file', Buffer.from('symbol\nLUMA'), 'x.csv')).status, 404);
+  assert.equal((await agent.post('/api/members/max/imports').field('extra', 'value').attach('file', Buffer.from('symbol\nLUMA'), 'x.csv')).status, 400);
+  assert.equal((await agent.get('/api/members/max')).body.total, 2);
+  assert.equal((await request.agent(app).get('/api/members/max')).body.total, 42);
+  assert.ok(!JSON.stringify(logs).includes('unknown'));
+});

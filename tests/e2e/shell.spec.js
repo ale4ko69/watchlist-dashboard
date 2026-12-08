@@ -14,7 +14,10 @@ test('opens the production shell and API from the same origin', async ({ page })
 });
 
 test('downloaded demo CSV can be uploaded for Max', async ({ page }) => {
-  await page.goto('/members');
+  await page.goto('/');
+  await page.getByLabel('Member', { exact: true }).selectOption('max');
+  await page.getByLabel('Overlap').selectOption('shared');
+  await page.getByRole('link', { name: 'Members' }).click();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download demo CSV' }).click();
   const download = await downloadPromise;
@@ -23,4 +26,9 @@ test('downloaded demo CSV can be uploaded for Max', async ({ page }) => {
   await page.getByRole('button', { name: 'Import', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Watchlist imported.');
   await expect(page.getByText(/Latest import: accepted/)).toBeVisible();
+  await page.getByRole('link', { name: 'Overview' }).click();
+  await expect(page.getByLabel('Member', { exact: true })).toHaveValue('max');
+  await expect(page.getByLabel('Overlap')).toHaveValue('shared');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('row', { name: /LUMA/ })).toContainText('Anna, Max');
 });

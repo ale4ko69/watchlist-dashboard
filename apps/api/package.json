@@ -1,0 +1,17 @@
+{
+  "name": "@watchlist/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

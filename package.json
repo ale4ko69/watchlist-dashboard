@@ -1,0 +1,24 @@
+{
+  "name": "watchlist-dashboard",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm run dev -w @watchlist/api\" \"npm run dev -w @watchlist/web\"",
+    "build": "npm run build -w @watchlist/web",
+    "start": "npm run start -w @watchlist/api",
+    "test": "npm run test --workspaces",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,15 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #142637;
+  background: #f2f6f8;
+}
+
+body { margin: 0; }
+.shell { min-height: 100vh; }
+
+header, main { padding: 1.5rem clamp(1rem, 5vw, 4rem); }
+header { background: #fff; border-bottom: 1px solid #d8e3e8; }
+h1 { font-size: 1.375rem; margin: 0 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a { color: #15576e; text-underline-offset: .25em; }
+nav a[aria-current="page"] { font-weight: 700; }

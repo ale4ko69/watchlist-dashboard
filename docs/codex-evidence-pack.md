@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Understand | Complete · 2026-12-08 | Confirmed the coordinator as the primary user, manual comparison as the current workaround, and the Anna/Max demo scenario. A valid repeat import replaces the selected member's list. Any row error leaves it intact and shows the row number and reason. The challenge submission screenshot for environment checks remains unlinked. [Discovery brief](understand.md) |
 | Plan | Complete · 2026-12-08 | Agreed on the screens, data model, CSV contract, session-isolated public demo, downloadable sample, and acceptance checks. [Architecture](architecture.md) · [Implementation issues](issues/README.md) |
-| Build | Ready | Start with the web and API workspaces. [Bootstrap issue](issues/001-bootstrap.md) |
-| Test | Pending | Observed local results for the main flow and relevant edge cases. |
-| Review | Pending | Findings, fixes, and follow-up verification. |
-| Document | Pending | Verified setup instructions and demo walkthrough. |
+| Build | Complete | Implemented the demo flow and About screen. [Architecture](architecture.md) |
+| Test | Complete locally | UI, API and browser checks passed. [Local verification](local-verification.md) |
+| Review | Complete locally | Review findings were fixed and retested. [Local verification](local-verification.md) |
+| Document | Complete locally | Setup, commands, and walkthrough are documented. [README](../README.md) |
 | Ship | Pending | Public link and signed-out demo result. |
 | Automate | Pending | Pull request workflow and passing and failing run evidence. |
 
@@ -49,3 +49,4 @@ Historical model IDs were verified from each run's local Codex metadata. Those r
 | 2026-12-08 | Build | Implement member CSV import | Main session and `reviewer` | Unknown | Unknown | Coding, UI and API tests, Playwright, code and security review | Tested atomic replacement and rejection locally, downloaded demo CSV in production browser smoke test, and verified upload against the running development server. [Import issue](issues/003-import.md) |
 | 2026-12-08 | Build | Implement overview and reconciliation | Main session and `reviewer` | Unknown | Unknown | Coding, UI and API tests, Playwright, code and security review | Implemented combined filters, global overlap and New indicators, pagination, and tested the downloaded sample becoming shared. [Overview issue](issues/004-overview.md) |
 | 2026-12-08 | Build | Add the About screen | Main session and `reviewer` | Unknown | Unknown | Coding, UI tests and code review | Added the project purpose and demo walkthrough with navigation links. [About issue](issues/007-about.md) |
+| 2026-12-08 | Test, Review, Document | Local release readiness | Main session, `reviewer`, and `validator` | Unknown | Unknown | Clean clone, npm, Playwright, independent review | Verified setup and main flow locally, fixed three review findings, reran checks, and documented the walkthrough and remaining limitations. [Verification report](local-verification.md) |

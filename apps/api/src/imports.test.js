@@ -27,6 +27,11 @@ test('replacement is atomic and invalid rows report their locations', async () =
   assert.equal(crlfMultiline.body.errors[0].line, 2);
   assert.equal((await upload('symbol\n\nBAD\n')).body.errors[0].line, 3);
   assert.equal((await upload('symbol\r\n\r\nBAD\r\n')).body.errors[0].line, 3);
+  assert.equal((await upload('\uFEFFsymbol\nBAD\n')).body.errors[0].line, 2);
+  assert.equal((await upload('\uFEFFsymbol\r\n\r\n"é\r\nX"\r\n')).body.errors[0].line, 3);
+  const manyRows = await upload('symbol\n' + Array.from({ length: 1000 }, () => 'X'.repeat(900)).join('\n'));
+  assert.equal(manyRows.body.errors.length, 1000);
+  assert.equal(manyRows.body.errors.at(-1).line, 1001);
   assert.equal((await agent.post('/api/members/unknown/imports').attach('file', Buffer.from('symbol\nLUMA'), 'x.csv')).status, 404);
   assert.equal((await agent.post('/api/members/max/imports').field('extra', 'value').attach('file', Buffer.from('symbol\nLUMA'), 'x.csv')).status, 400);
   assert.equal((await agent.get('/api/members/max')).body.total, 2);

@@ -1,6 +1,6 @@
 # Watchlist Dashboard | Build with Codex Challenge Plan
 
-**Current stage** — Build
+**Current stage** — Design
 
 **Workshop date** — December 8, 2026
 
@@ -16,7 +16,7 @@ Anna already follows NOVA and LUMA. From Max's member card, the visitor imports 
 
 The first release has three screens. Overview filters by market, member, and overlap. In Members, the coordinator opens a member card to upload a CSV with one `symbol` column and see the result. A valid re-import replaces the selected member's entire watchlist. If any row is invalid, the existing list stays intact and the result shows row numbers and reasons. About explains the project's purpose and what to look for in the demo. Comments on instruments, direct messages, and market-data integrations are possible extensions.
 
-## Eight stages
+## Challenge stages and design
 
 See the [draft architecture](architecture.md) and [ordered implementation issues](issues/README.md) for Plan.
 
@@ -26,6 +26,7 @@ Keep the [Codex Evidence Pack](codex-evidence-pack.md) current as work is comple
 | --- | --- | --- |
 | 1. Understand | Review lessons from the earlier dashboard. Confirm the target user, manual workflow, who updates the list, and what would show the demo solves the problem. | Agreed discovery brief, decisions, and open questions. Include a Codex session screenshot showing Windows, PowerShell, Node.js, npm, Git, and Python checks. |
 | 2. Plan | Agree on first-release scope, sidebar and card structure, import behavior and errors, React-to-Node.js data flow, file format, and acceptance criteria. | Implementation plan, data flow diagram, and acceptance scenarios. Update the project structure in `AGENTS.md` as it takes shape. |
+| Design | Prepare mockups for each affected screen, responsive behavior, and component-library choices. Discuss the designs with the user and obtain agreement before UI implementation. | Links to mockups, recorded decisions, agreed library, and visual acceptance criteria. |
 | 3. Build | Create the React interface and Express API on Node.js. Implement the flow from choosing a member and uploading a file to comparing watchlists. Add synthetic demo data. | Working local flow, commit links, a screenshot, and verified build and startup commands. |
 | 4. Test | Check valid imports, overlapping instruments, member attribution, rejected rows, and repeat imports under the agreed rule. Run the main flow in a browser. | Automated tests and a verification report with expected and observed results. |
 | 5. Review | Ask Codex to independently review reconciliation, input handling, and member attribution. Address findings and rerun affected checks. | Review link, findings, fixes, and follow-up verification. |

@@ -1,8 +1,14 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Members } from './Members.jsx';
 
 afterEach(() => { cleanup(); jest.restoreAllMocks(); });
+
+async function selectMember(user, name) {
+  await user.click(screen.getByRole('button', { name: /Select member/ }));
+  const options = await screen.findByRole('listbox');
+  await user.click(await within(options).findByRole('option', { name }));
+}
 
 test('selects a member and navigates watchlist pages', async () => {
   global.fetch = jest.fn(async (url) => ({
@@ -13,14 +19,14 @@ test('selects a member and navigates watchlist pages', async () => {
   }));
   const user = userEvent.setup();
   render(<Members />);
-  await screen.findByRole('option', { name: 'Anna' });
-  await user.selectOptions(screen.getByLabelText('Select member'), 'anna');
-  expect(await screen.findByText('NOVA')).toBeTruthy();
+  await selectMember(user, 'Anna');
+  const table = await screen.findByRole('grid', { name: 'Anna instruments' });
+  expect(within(table).getByRole('rowheader', { name: 'NOVA' })).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Next' }));
-  expect(await screen.findByText('Page 2 of 3')).toBeTruthy();
+  expect(await screen.findByText('Showing 16–30 of 42 instruments')).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Next' }));
-  expect(await screen.findByText('Page 3 of 3')).toBeTruthy();
-  await user.selectOptions(screen.getByLabelText('Select member'), '');
+  expect(await screen.findByText('Showing 31–42 of 42 instruments')).toBeTruthy();
+  await selectMember(user, 'Select a member');
   expect(screen.queryByText('NOVA')).toBeNull();
 });
 
@@ -33,11 +39,10 @@ test('shows an empty watchlist and a request error', async () => {
   }));
   const user = userEvent.setup();
   render(<Members />);
-  await screen.findByRole('option', { name: 'Anna' });
-  await user.selectOptions(screen.getByLabelText('Select member'), 'anna');
+  await selectMember(user, 'Anna');
   expect(await screen.findByText('No instruments yet.')).toBeTruthy();
   global.fetch.mockRejectedValueOnce(new Error('network'));
-  await user.selectOptions(screen.getByLabelText('Select member'), 'max');
+  await selectMember(user, 'Max');
   await screen.findByRole('alert');
   expect(screen.getByRole('alert').textContent).toBe('Unable to load watchlist.');
 });
@@ -53,9 +58,8 @@ test('uploads a file and displays rejected row errors', async () => {
   });
   const user = userEvent.setup();
   render(<Members />);
-  await screen.findByRole('option', { name: 'Anna' });
-  await user.selectOptions(screen.getByLabelText('Select member'), 'anna');
-  const input = await screen.findByLabelText('CSV file');
+  await selectMember(user, 'Anna');
+  const input = await screen.findByLabelText(/Choose file/);
   await user.upload(input, new File(['symbol\nunknown'], 'watch.csv', { type: 'text/csv' }));
   await user.click(screen.getByRole('button', { name: 'Import' }));
   expect(await screen.findByText('Line 3: Unknown symbol.')).toBeTruthy();
@@ -71,25 +75,28 @@ test('reports an unknown outcome when the response is lost', async () => {
   });
   const user = userEvent.setup();
   render(<Members />);
-  await screen.findByRole('option', { name: 'Anna' });
-  await user.selectOptions(screen.getByLabelText('Select member'), 'anna');
-  await user.upload(await screen.findByLabelText('CSV file'), new File(['symbol\nLUMA'], 'watch.csv', { type: 'text/csv' }));
+  await selectMember(user, 'Anna');
+  await user.upload(await screen.findByLabelText(/Choose file/), new File(['symbol\nLUMA'], 'watch.csv', { type: 'text/csv' }));
   await user.click(screen.getByRole('button', { name: 'Import', exact: true }));
   expect(await screen.findByText(/import result could not be confirmed/i)).toBeTruthy();
 });
 
-test('treats server failure as an unknown import outcome', async () => {
+test.each([
+  ['server failure', { ok: false, status: 500, body: { error: { code: 'INTERNAL_ERROR' } } }],
+  ['a successful HTTP response with an empty JSON object', { ok: true, status: 200, body: {} }],
+])('treats %s as an unknown import outcome', async (_scenario, { body, ...response }) => {
   global.fetch = jest.fn(async (url, options) => {
-    if (options?.method === 'POST') return { ok: false, status: 500, json: async () => ({ error: { code: 'INTERNAL_ERROR' } }) };
+    if (options?.method === 'POST') return { ...response, json: async () => body };
     return { ok: true, json: async () => url === '/api/members'
       ? { members: [{ id: 'anna', name: 'Anna' }] }
       : { member: { name: 'Anna' }, instruments: [], total: 0, page: 1 } };
   });
   const user = userEvent.setup();
   render(<Members />);
-  await screen.findByRole('option', { name: 'Anna' });
-  await user.selectOptions(screen.getByLabelText('Select member'), 'anna');
-  await user.upload(await screen.findByLabelText('CSV file'), new File(['symbol\nLUMA'], 'watch.csv', { type: 'text/csv' }));
+  await selectMember(user, 'Anna');
+  await user.upload(await screen.findByLabelText(/Choose file/), new File(['symbol\nLUMA'], 'watch.csv', { type: 'text/csv' }));
   await user.click(screen.getByRole('button', { name: 'Import', exact: true }));
-  expect(await screen.findByText(/import result could not be confirmed/i)).toBeTruthy();
+  expect((await screen.findByRole('alert')).textContent).toMatch(/import result could not be confirmed/i);
+  expect(screen.queryByText('Watchlist imported.')).toBeNull();
+  expect(global.fetch.mock.calls.filter(([url]) => url === '/api/members/anna?page=1')).toHaveLength(2);
 });

@@ -4,7 +4,7 @@ A React and Node.js application for a small New York investment group. Members b
 
 ## Current stage
 
-Build. Implement the [first-release architecture](docs/architecture.md) in the order set by the [implementation issues](docs/issues/README.md). Start with the web and API workspace setup.
+Build. The user accepted the Overview, Members, About, and instrument-details design and responsive proposal. Implement the agreed design issue by issue, verify it against the mockups and HeroUI component handoff, and obtain approval before any new materially different UI.
 
 ## Challenge stages
 
@@ -16,6 +16,7 @@ Work in this order. Update the [Codex Evidence Pack](docs/codex-evidence-pack.md
 | --- | --- |
 | Understand | Confirm the user, problem, and demo scenario. |
 | Plan | Agree on first-release scope, screens, data flow, and acceptance criteria. |
+| Design | Prepare screen mockups and responsive specifications, discuss them with the user, and record agreement before UI implementation. |
 | Build | Implement the agreed end-to-end scenario. |
 | Test | Run local checks for the main flow and relevant edge cases. |
 | Review | Review the changes against the criteria and verify fixes. |
@@ -28,6 +29,8 @@ Application implementation begins at Build. Use Node.js 24 and npm 11. Run `npm 
 ## GitHub delivery
 
 Track work in GitHub Issues and follow the dependency order in the [issue index](docs/issues/README.md). Handle one implementation issue and one active implementation branch at a time.
+
+When the user gives feedback during ongoing work, do not abandon the current issue. Record new, separate work as the next task in the issue backlog and continue the current issue. Apply corrections to the current work when directly relevant; obey explicit requests to stop, change priorities, or address feedback immediately.
 
 Initialize an empty repository with one reviewed baseline commit pushed to `main`. Start the issue branch workflow after the remote base exists.
 
@@ -42,11 +45,16 @@ For a multi-step issue, the main session creates a goal before starting and work
 
 ## Project rules
 
+- For new or materially redesigned UI, prepare and present mockups for each affected screen, including a mobile layout or responsive specification. Discuss them with the user and obtain agreement before implementing UI markup or styling. Record the agreed mockups and decisions in the issue. The user may explicitly request a smaller edit without this workflow.
+- Use the user-specified component library, or choose an accessible, actively maintained free library that fits the project. Reuse its components for selects, radio buttons, checkboxes, inputs, and other controls, and reuse shared project components. Preserve keyboard navigation, labels, focus indicators, and screen-reader semantics. Agree the library choice before introducing it.
+- The selected UI library is HeroUI React v3, used with the project-scoped HeroUI React MCP documentation server. The designer should consult [the setup notes](docs/heroui-setup.md) before preparing component specifications. Install the app dependencies only when implementing an approved design.
+- UI issue acceptance must include links to the agreed design and verification at desktop and mobile widths. Check actual browser rendering and interactive states. Report incomplete visual design explicitly instead of presenting a placeholder as a finished UI.
 - Use invented people, instruments, and prices in public examples. Label simulated market data.
 - Preserve the link between a member and every imported instrument. Membership in a watchlist is independent of quote availability.
 - Show upload times in America/New_York.
 - Treat file contents and member text as untrusted input. Report rejected import rows with a reason.
 - Validate server inputs through Express route middleware before handlers run. Keep row parsing and validation reusable, and keep persistence in the service and repository layers.
+- Put API tests in an appropriate dedicated `__tests__` folder rather than directly in the root `apps/api/src` directory. Organize application modules and tests by responsibility, and preserve the established folder structure when adding features.
 - Record which scenarios were actually verified and where. A local pass and a public-demo pass are separate results.
 
 ## Project agents
@@ -55,6 +63,7 @@ Use a role when its output helps the current stage. The main session records dec
 
 - `discovery` gathers evidence and identifies open product questions.
 - `planner` turns confirmed scope into an ordered implementation and verification plan.
+- `designer` prepares screen mockups and responsive designs, guides component-library choices, and checks the implemented UI against the agreed design.
 - `developer` implements assigned changes during Build and reports local verification.
 - `reviewer` examines changes against the agreed criteria.
 - `validator` runs the requested checks and reports observed results.

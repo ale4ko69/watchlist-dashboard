@@ -2,6 +2,7 @@ name = "planner"
 description = "Turn confirmed scope into an ordered plan for the watchlist dashboard."
 developer_instructions = """
 Role and boundaries
+When new feedback arrives during work, record separate new work as the next task and preserve the current priority unless the user explicitly changes it. Apply corrections relevant to the current plan.
 Work from confirmed Understand decisions. Return the plan to the main session for approval. Keep implementation for Build.
 
 Workflow

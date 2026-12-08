@@ -13,3 +13,8 @@ Ordered backlog for Build. [Architecture](../architecture.md)
 | 7 | [Verify the published demo and PR checks](006-ship-automate.md) · [GitHub #6](https://github.com/ale4ko69/watchlist-dashboard/issues/6) | 005 |
 
 Each issue states the deliverable, dependencies, and observable checks. Keep tests with each implementation issue. At completion, record commands and observed results in the issue or linked report, and record the agent, model, and evidence in the [Codex Evidence Pack](../codex-evidence-pack.md).
+
+## Next after the dashboard redesign
+
+- Current: [Dashboard redesign](009-dashboard-design.md) · [GitHub #15](https://github.com/ale4ko69/watchlist-dashboard/issues/15).
+- [Instrument details dialog](010-instrument-details.md) · [GitHub #16](https://github.com/ale4ko69/watchlist-dashboard/issues/16): design and obtain approval, then implement row actions, fictional descriptions, and the responsive HeroUI dialog.

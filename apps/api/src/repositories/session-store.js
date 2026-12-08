@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
+import seedInstruments from './demo-instruments.json' with { type: 'json' };
 
 const members = [{ id: 'anna', name: 'Anna' }, { id: 'max', name: 'Max' }];
 const symbols = ['LUMA', 'NOVA', ...Array.from({ length: 53 }, (_, index) => index === 39 ? 'ORBI' : `DEMO${String(index + 1).padStart(2, '0')}`)];
-const instruments = symbols.map((symbol, index) => ({ symbol, market: index % 2 ? 'DEMO-A' : 'DEMO-B' }));
+const instruments = seedInstruments;
 
 export function createSessionStore({ maxSessions = 500, idleMs = 3600000, now = Date.now } = {}) {
   const sessions = new Map();

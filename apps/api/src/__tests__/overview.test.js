@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import request from 'supertest';
-import { createApp } from './app.js';
-import { createSessionStore } from './repositories/session-store.js';
+import { createApp } from '../app.js';
+import { createSessionStore } from '../repositories/session-store.js';
 
 test('filters before pagination and counts overlap across all members', async () => {
   const app = createApp({ logger: { info() {} } });
   const agent = request.agent(app);
-  const pages = await Promise.all([1, 2, 3].map((page) => agent.get(`/api/overview?page=${page}`)));
+  const pages = await Promise.all([1, 2, 3, 4].map((page) => agent.get(`/api/overview?page=${page}`)));
   assert.equal(pages[0].body.total, 55);
-  assert.deepEqual(pages.map((page) => page.body.instruments.length), [20, 20, 15]);
+  assert.deepEqual(pages.map((page) => page.body.instruments.length), [15, 15, 15, 10]);
   assert.equal(new Set(pages.flatMap((page) => page.body.instruments.map((item) => item.symbol))).size, 55);
   assert.equal((await agent.get('/api/overview?member=max&overlap=shared')).body.total, 29);
   assert.equal((await agent.get('/api/overview?market=bad')).status, 400);

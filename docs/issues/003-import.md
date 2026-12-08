@@ -10,7 +10,7 @@
 
 ## CSV contract
 
-The file has one column with the required header `symbol` and one instrument per data row. The coordinator selects the member in the UI.
+The coordinator selects the member in the UI. The importer accepts either a single `symbol` column or the downloadable five-column demo format `symbol,name,market,simulated_price_usd,simulated_target_usd`. The additional fields in the demo format are validated, but membership is determined by symbol and the existing catalog remains the source of instrument names, markets and prices; importing for one member does not rewrite other members' instrument metadata.
 
 ```csv
 symbol
@@ -22,7 +22,7 @@ Trim surrounding whitespace and match symbols in uppercase. The normalized symbo
 
 ## Whole-file rejection
 
-- Reject unreadable or malformed CSV, a missing or incorrect header, extra columns, a file with no instrument rows, or a file that exceeds the configured limits.
+- Reject unreadable or malformed CSV, a missing or incorrect supported header, extra columns, invalid demo-format values, a file with no instrument rows, or a file that exceeds the configured limits.
 - Reject a data row with an empty or unknown symbol, an ambiguous catalog match, or the wrong number of fields. Ignore blank lines. A CSV row with an explicitly empty field is an error.
 - Reject repeated symbols within the same file after normalization. Report the duplicate row and the first occurrence. The same symbol in different members' lists is a valid overlap.
 - Report each detected row error with its source line number and reason. Show a file-level reason for errors without a specific row.

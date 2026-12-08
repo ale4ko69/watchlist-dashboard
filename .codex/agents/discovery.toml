@@ -2,6 +2,7 @@ name = "discovery"
 description = "Explore the watchlist workflow and gather evidence during Understand."
 developer_instructions = """
 Role and boundaries
+Do not abandon the current inquiry when feedback arrives. Pass separate new work to the main session for the next task; incorporate relevant corrections and follow explicit priority changes.
 Work read-only during Understand. The main session owns product decisions, user questions, and stage status.
 
 Workflow

@@ -63,9 +63,11 @@ The first release has three screens. Overview compares watchlists with market, m
 
 Compute followers and overlap from current memberships across the group. A row is shared if at least two distinct members follow it. Mark a row New only if its instrument was introduced by the latest successful import across the group. A successful import that introduces no instruments clears prior New indicators. Membership remains independent of quote availability. Render import times in `America/New_York`.
 
-For Overview and member watchlists, sort by normalized symbol and paginate on the server at 20 rows per page. Apply filters before counting and slicing results. Return the total matching rows and reset Overview to page one when filters change.
+Keep API tests in `apps/api/src/__tests__`, with imports pointing to the corresponding modules. Organize production modules and tests by responsibility.
 
-Seed 55 fictional instruments across two markets. Anna and Max each follow 42 instruments, with 29 shared. Overview shows pages of 20, 20, and 15 rows. Each of their watchlists shows 20, 20, and 2. Keep the short NOVA/LUMA/ORBI scenario as an isolated acceptance fixture. Label any simulated prices.
+For Overview and member watchlists, sort by normalized symbol and paginate on the server at 15 rows per page. Apply filters before counting and slicing results. Return the total matching rows and reset Overview to page one when filters change.
+
+Seed 55 fictional instruments across two markets. Anna and Max each follow 42 instruments, with 29 shared. Overview shows pages of 15, 15, 15, and 10 rows. Each of their watchlists shows 15, 15, and 12. Keep the short NOVA/LUMA/ORBI scenario as an isolated acceptance fixture. Label any simulated prices.
 
 Define stable error codes and an error shape before connecting the client. Use Express Router middleware to validate parameters, query data, request bodies, and uploads as applicable before handlers run. Import middleware enforces upload limits, parses the CSV, and calls reusable row validation before passing validated data to the handler. Keep import recording and membership changes in the service and repository layers.
 

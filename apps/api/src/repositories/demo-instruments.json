@@ -1,0 +1,387 @@
+[
+  {
+    "symbol": "LUMA",
+    "name": "Luma Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "15.75",
+    "simulated_target_usd": "16.85"
+  },
+  {
+    "symbol": "NOVA",
+    "name": "Nova Networks",
+    "market": "DEMO-A",
+    "simulated_price_usd": "33.14",
+    "simulated_target_usd": "36.29"
+  },
+  {
+    "symbol": "DEMO01",
+    "name": "Aster Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "50.53",
+    "simulated_target_usd": "56.59"
+  },
+  {
+    "symbol": "DEMO02",
+    "name": "Beacon Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "67.92",
+    "simulated_target_usd": "77.77"
+  },
+  {
+    "symbol": "DEMO03",
+    "name": "Cedar Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "85.31",
+    "simulated_target_usd": "99.81"
+  },
+  {
+    "symbol": "DEMO04",
+    "name": "Delta Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "102.70",
+    "simulated_target_usd": "122.73"
+  },
+  {
+    "symbol": "DEMO05",
+    "name": "Ember Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "120.09",
+    "simulated_target_usd": "146.51"
+  },
+  {
+    "symbol": "DEMO06",
+    "name": "Fjord Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "137.48",
+    "simulated_target_usd": "147.10"
+  },
+  {
+    "symbol": "DEMO07",
+    "name": "Grove Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "154.87",
+    "simulated_target_usd": "169.58"
+  },
+  {
+    "symbol": "DEMO08",
+    "name": "Harbor Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "172.26",
+    "simulated_target_usd": "192.93"
+  },
+  {
+    "symbol": "DEMO09",
+    "name": "Indigo Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "189.65",
+    "simulated_target_usd": "217.15"
+  },
+  {
+    "symbol": "DEMO10",
+    "name": "Juniper Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "33.04",
+    "simulated_target_usd": "38.66"
+  },
+  {
+    "symbol": "DEMO11",
+    "name": "Kestrel Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "50.43",
+    "simulated_target_usd": "60.26"
+  },
+  {
+    "symbol": "DEMO12",
+    "name": "Linden Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "67.82",
+    "simulated_target_usd": "82.74"
+  },
+  {
+    "symbol": "DEMO13",
+    "name": "Morrow Analytics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "85.21",
+    "simulated_target_usd": "91.17"
+  },
+  {
+    "symbol": "DEMO14",
+    "name": "Nimbus Analytics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "102.60",
+    "simulated_target_usd": "112.35"
+  },
+  {
+    "symbol": "DEMO15",
+    "name": "Aster Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "119.99",
+    "simulated_target_usd": "134.39"
+  },
+  {
+    "symbol": "DEMO16",
+    "name": "Beacon Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "137.38",
+    "simulated_target_usd": "157.30"
+  },
+  {
+    "symbol": "DEMO17",
+    "name": "Cedar Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "154.77",
+    "simulated_target_usd": "181.08"
+  },
+  {
+    "symbol": "DEMO18",
+    "name": "Delta Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "172.16",
+    "simulated_target_usd": "205.73"
+  },
+  {
+    "symbol": "DEMO19",
+    "name": "Ember Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "189.55",
+    "simulated_target_usd": "231.25"
+  },
+  {
+    "symbol": "DEMO20",
+    "name": "Fjord Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "32.94",
+    "simulated_target_usd": "35.25"
+  },
+  {
+    "symbol": "DEMO21",
+    "name": "Grove Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "50.33",
+    "simulated_target_usd": "55.11"
+  },
+  {
+    "symbol": "DEMO22",
+    "name": "Harbor Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "67.72",
+    "simulated_target_usd": "75.85"
+  },
+  {
+    "symbol": "DEMO23",
+    "name": "Indigo Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "85.11",
+    "simulated_target_usd": "97.45"
+  },
+  {
+    "symbol": "DEMO24",
+    "name": "Juniper Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "102.50",
+    "simulated_target_usd": "119.93"
+  },
+  {
+    "symbol": "DEMO25",
+    "name": "Kestrel Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "119.89",
+    "simulated_target_usd": "143.27"
+  },
+  {
+    "symbol": "DEMO26",
+    "name": "Linden Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "137.28",
+    "simulated_target_usd": "167.48"
+  },
+  {
+    "symbol": "DEMO27",
+    "name": "Morrow Energy",
+    "market": "DEMO-B",
+    "simulated_price_usd": "154.67",
+    "simulated_target_usd": "165.50"
+  },
+  {
+    "symbol": "DEMO28",
+    "name": "Nimbus Energy",
+    "market": "DEMO-A",
+    "simulated_price_usd": "172.06",
+    "simulated_target_usd": "188.41"
+  },
+  {
+    "symbol": "DEMO29",
+    "name": "Aster Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "189.45",
+    "simulated_target_usd": "212.18"
+  },
+  {
+    "symbol": "DEMO30",
+    "name": "Beacon Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "32.84",
+    "simulated_target_usd": "37.60"
+  },
+  {
+    "symbol": "DEMO31",
+    "name": "Cedar Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "50.23",
+    "simulated_target_usd": "58.77"
+  },
+  {
+    "symbol": "DEMO32",
+    "name": "Delta Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "67.62",
+    "simulated_target_usd": "80.81"
+  },
+  {
+    "symbol": "DEMO33",
+    "name": "Ember Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "85.01",
+    "simulated_target_usd": "103.71"
+  },
+  {
+    "symbol": "DEMO34",
+    "name": "Fjord Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "102.40",
+    "simulated_target_usd": "109.57"
+  },
+  {
+    "symbol": "DEMO35",
+    "name": "Grove Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "119.79",
+    "simulated_target_usd": "131.17"
+  },
+  {
+    "symbol": "DEMO36",
+    "name": "Harbor Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "137.18",
+    "simulated_target_usd": "153.64"
+  },
+  {
+    "symbol": "DEMO37",
+    "name": "Indigo Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "154.57",
+    "simulated_target_usd": "176.98"
+  },
+  {
+    "symbol": "DEMO38",
+    "name": "Juniper Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "171.96",
+    "simulated_target_usd": "201.19"
+  },
+  {
+    "symbol": "DEMO39",
+    "name": "Kestrel Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "189.35",
+    "simulated_target_usd": "226.27"
+  },
+  {
+    "symbol": "ORBI",
+    "name": "Orbi Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "32.74",
+    "simulated_target_usd": "39.94"
+  },
+  {
+    "symbol": "DEMO41",
+    "name": "Morrow Health",
+    "market": "DEMO-B",
+    "simulated_price_usd": "172.06",
+    "simulated_target_usd": "188.41"
+  },
+  {
+    "symbol": "DEMO42",
+    "name": "Nimbus Health",
+    "market": "DEMO-A",
+    "simulated_price_usd": "189.45",
+    "simulated_target_usd": "212.18"
+  },
+  {
+    "symbol": "DEMO43",
+    "name": "Aster Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "32.84",
+    "simulated_target_usd": "37.60"
+  },
+  {
+    "symbol": "DEMO44",
+    "name": "Beacon Logistics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "50.23",
+    "simulated_target_usd": "58.77"
+  },
+  {
+    "symbol": "DEMO45",
+    "name": "Cedar Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "67.62",
+    "simulated_target_usd": "80.81"
+  },
+  {
+    "symbol": "DEMO46",
+    "name": "Delta Logistics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "85.01",
+    "simulated_target_usd": "103.71"
+  },
+  {
+    "symbol": "DEMO47",
+    "name": "Ember Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "102.40",
+    "simulated_target_usd": "109.57"
+  },
+  {
+    "symbol": "DEMO48",
+    "name": "Fjord Logistics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "119.79",
+    "simulated_target_usd": "131.17"
+  },
+  {
+    "symbol": "DEMO49",
+    "name": "Grove Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "137.18",
+    "simulated_target_usd": "153.64"
+  },
+  {
+    "symbol": "DEMO50",
+    "name": "Harbor Logistics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "154.57",
+    "simulated_target_usd": "176.98"
+  },
+  {
+    "symbol": "DEMO51",
+    "name": "Indigo Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "171.96",
+    "simulated_target_usd": "201.19"
+  },
+  {
+    "symbol": "DEMO52",
+    "name": "Juniper Logistics",
+    "market": "DEMO-A",
+    "simulated_price_usd": "189.35",
+    "simulated_target_usd": "226.27"
+  },
+  {
+    "symbol": "DEMO53",
+    "name": "Kestrel Logistics",
+    "market": "DEMO-B",
+    "simulated_price_usd": "32.74",
+    "simulated_target_usd": "39.94"
+  }
+]

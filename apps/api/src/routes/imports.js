@@ -43,16 +43,20 @@ export function createImportsRouter(store, logger = apiLogger) {
       return reject(request, response, [{ reason: 'CSV must contain between 1 and 1000 instrument rows.' }]);
     }
     const known = new Set(store.instruments.map((item) => item.symbol));
+    const source = Buffer.from(input, 'utf8');
     const seen = new Map();
     const symbols = [];
     const errors = [];
     let previousEnd = records[0].info.bytes;
+    let countedOffset = 0;
+    let line = 1;
     for (const row of records.slice(1)) {
       let start = previousEnd;
-      while (request.file.buffer[start] === 10 || request.file.buffer[start] === 13) start += 1;
+      while (source[start] === 10 || source[start] === 13) start += 1;
       previousEnd = row.info.bytes;
-      const prefix = request.file.buffer.subarray(0, start).toString('utf8');
-      const line = 1 + (prefix.match(/\r\n|\r|\n/g)?.length ?? 0);
+      const segment = source.subarray(countedOffset, start).toString('utf8');
+      line += segment.match(/\r\n|\r|\n/g)?.length ?? 0;
+      countedOffset = start;
       const value = row.record.length === 1 ? symbolSchema.safeParse(row.record[0]) : null;
       if (!value?.success) errors.push({ line, reason: 'Expected one non-empty symbol.' });
       else if (!known.has(value.data)) errors.push({ line, reason: 'Unknown symbol.' });

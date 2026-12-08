@@ -26,4 +26,13 @@ npm run test:e2e
 
 Set `TRUST_PROXY=1` only when the server is behind one trusted reverse proxy that replaces forwarded headers. This allows secure session cookies when HTTPS terminates at that proxy.
 
+## Demo walkthrough
+
+1. Open Overview and select Max and Shared. LUMA is not yet in Max's list.
+2. Download the demo CSV from the navigation. Open Members, select Max, select the downloaded file, and choose Import.
+3. Return to Overview. The filters remain selected. Go to the second page to find LUMA with Anna and Max listed.
+4. To try rejection, upload a CSV containing an unknown symbol. The member's previous watchlist stays intact and the result identifies the invalid row.
+
+The demo contains 55 fictional instruments on two fictional markets. Each browser session has separate changes that can reset on server restart. Overview and member watchlists display 20 rows per page.
+
 [Architecture](docs/architecture.md) · [Implementation issues](docs/issues/README.md) · [Codex Evidence Pack](docs/codex-evidence-pack.md)

@@ -59,6 +59,7 @@ test('uploads a file and displays rejected row errors', async () => {
   await user.upload(input, new File(['symbol\nunknown'], 'watch.csv', { type: 'text/csv' }));
   await user.click(screen.getByRole('button', { name: 'Import' }));
   expect(await screen.findByText('Line 3: Unknown symbol.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Import' }).disabled).toBe(true);
 });
 
 test('reports an unknown outcome when the response is lost', async () => {

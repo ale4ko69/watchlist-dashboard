@@ -67,6 +67,7 @@ export function Members() {
       setResult({ status: 'unknown' });
       setRevision((value) => value + 1);
     } finally {
+      setFile(null);
       setBusy(false);
     }
   }
